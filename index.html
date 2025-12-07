@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilham Nicola - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: #00ffff;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: #ff00ff;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: #00ff88;
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cyberpunk Header */
+        header {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 80px 40px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.2),
+                inset 0 0 50px rgba(0, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 1s ease-out;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: bold;
+            color: #0a0e27;
+            box-shadow: 
+                0 0 40px rgba(0, 255, 255, 0.6),
+                0 0 80px rgba(255, 0, 255, 0.4);
+            animation: rotate3d 10s infinite linear;
+            position: relative;
+        }
+
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88);
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate3d {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h1 {
+            font-size: 4em;
+            background: linear-gradient(90deg, #00ffff, #ff00ff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s linear infinite;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch1 2s infinite;
+            color: #00ffff;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch2 2s infinite;
+            color: #ff00ff;
+            z-index: -2;
+        }
+
+        @keyframes glitch1 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(-2px, 2px); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 255, 255, 0.2);
+            border-color: #00ffff;
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            color: #00ffff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            color: #0a0e27;
+            border-color: transparent;
+            font-weight: bold;
+        }
+
+        /* Content Cards */
+        .content {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #00ffff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            animation: expand 0.5s ease-out;
+        }
+
+        @keyframes expand {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-left: 5px solid #00ffff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateX(15px) scale(1.02);
+            border-left-color: #ff00ff;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.3),
+                0 0 60px rgba(255, 0, 255, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.6em;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card-subtitle {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .card-content {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        /* Skills Grid */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            padding: 2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .skill-item:hover::before {
+            opacity: 1;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.4);
+        }
+
+        .skill-item h3 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .skill-item p {
+            font-size: 1.2em;
+            color: #00ffff;
+        }
+
+        /* Certificates */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .cert-item {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .cert-item::after {
+            content: '🏆';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3em;
+            opacity: 0.2;
+            transition: all 0.4s;
+        }
+
+        .cert-item:hover::after {
+            opacity: 1;
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .cert-item:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.3);
+        }
+
+        .cert-item h3 {
+            color: #00ffff;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .cert-item p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(180deg, #00ffff, #ff00ff, #00ff88);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00ffff;
+            border: 4px solid #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); }
+            50% { transform: scale(1.2); box-shadow: 0 0 30px rgba(0, 255, 255, 1); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            color: #00ffff;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .profile-section { flex-direction: column; }
+            .content { padding: 25px; }
+            .nav-container { gap: 10px; }
+            .nav-btn { padding: 12px 20px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    
+    <div class="container">
+        <header>
+            <div class="profile-section">
+                <div class="profile-img">
+             <img src="ilham1.jpg" alt="Ilham Nicola" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                     </div>
+                <div class="profile-info">
+                    <h1 class="glitch" data-text="ILHAM NICOLA">ILHAM NICOLA</h1>
+                    <p class="subtitle">Student</p>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span>🧰</span>
+                            <span>ilhamnicola@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>0813-9654-6921</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>Jl. Bunga Raya, Asam Kumbang</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('profile')">Profile</button>
+            <button class="nav-btn" onclick="showSection('experience')">Experience</button>
+            <button class="nav-btn" onclick="showSection('education')">Education</button>
+            <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+            <button class="nav-btn" onclick="showSection('certificates')">Achievements</button>
+            <button class="nav-btn" onclick="showSection('organization')">Organization</button>
+        </div>
+
+        <div class="content">
+            <div id="profile" class="section active">
+                <h2>// PROFILE</h2>
+                <div class="card">
+                    <p class="card-content">
+                        A graduate with a background in Social Sciences and currently pursuing further studies, I am enthusiastic and committed to developing a career in entrepreneurship and education. I am a disciplined, honest, and responsible individual. Accustomed to working neatly and meticulously and able to provide the best service. Willing to learn new things and work individually or in a team.
+                    </p>
+                </div>
+            </div>
+
+            <div id="experience" class="section">
+                <h2>// WORK EXPERIENCE</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="card">
+                            <div class="card-title">Teacher</div>
+                            <div class="card-subtitle">Muhammad Al Kautsar Abbas Foundation | 2025 – Present</div>
+                            <div class="card-content">
+                                • Teaching and guiding students in learning activities<br>
+                                • Assisting in the learning process<br>
+                                • Providing learning assistance
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="card">
+                            <div class="card-title">Teacher</div>
+                            <div class="card-subtitle">MTS Al – Mahrus | 2023 – 2025</div>
+                            <div class="card-content">
+                                • Teaching and guiding students in learning activities<br>
+                                • Assisting in the learning process<br>
+                                • Fostering discipline and character development<br>
+                                • Providing learning assistance
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="card">
+                            <div class="card-title">Treasurer & Arabic Teacher</div>
+                            <div class="card-subtitle">Ruhamaa Bainahum Quran Memorization Boarding School | 2023 – 2025</div>
+                            <div class="card-content">
+                                • Managing and recording finances<br>
+                                • Preparing financial reports<br>
+                                • Teaching and guiding students<br>
+                                • Maintaining discipline and daily activities
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="education" class="section">
+                <h2>// EDUCATION</h2>
+                <div class="card">
+                    <div class="card-title">Satya Terra Bhinneka University</div>
+                    <div class="card-subtitle">2024 - Present</div>
+                    <div class="card-content">Currently pursuing higher education</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">MAS Plus Al-Ulum Medan</div>
+                    <div class="card-subtitle">Department of Social Sciences | 2020 - 2023</div>
+                    <div class="card-content">Graduated with Social Sciences background</div>
+                </div>
+            </div>
+
+            <div id="skills" class="section">
+                <h2>// EXPERTISE</h2>
+                <div class="skill-grid">
+                    <div class="skill-item">
+                        <h3>🗣️</h3>
+                        <p>Languages</p>
+                        <small style="color: #888;">Indonesian & Arabic</small>
+                    </div>
+                    <div class="skill-item">
+                        <h3>👥</h3>
+                        <p>Team Player</p>
+                        <small style="color: #888;">Collaboration Expert</small>
+                    </div>
+                    <div class="skill-item">
+                        <h3>💻</h3>
+                        <p>MS Office</p>
+                        <small style="color: #888;">Word & Excel</small>
+                    </div>
+                    <div class="skill-item">
+                        <h3>💬</h3>
+                        <p>Communication</p>
+                        <small style="color: #888;">Professional & Polite</small>
+                    </div>
+                    <div class="skill-item">
+                        <h3>📊</h3>
+                        <p>Accurate Software</p>
+                        <small style="color: #888;">Finance Management</small>
+                    </div>
+                    <div class="skill-item">
+                        <h3>🚀</h3>
+                        <p>Quick Learner</p>
+                        <small style="color: #888;">Fast Adaptation</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="certificates" class="section">
+                <h2>// ACHIEVEMENTS</h2>
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <h3>🥈 Silver Award (2nd Place)</h3>
+                        <p>WORLD YOUTH STEM INVENTION INNOVATION<br>Selangor, Malaysia - 2022</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>🏆 Leadership Certificate</h3>
+                        <p>Leadership Training - 2023</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>📜 Tahfidz Certificate</h3>
+                        <p>Quran Memorization<br>Central Java - 2024</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>🎤 Public Speaking</h3>
+                        <p>National Webinar - 2024</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>🎓 Education Certificate</h3>
+                        <p>67 JPE Credits</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>🧠 Mental Health Volunteer</h3>
+                        <p>World Mental Health - 2025</p>
+                    </div>
+                    <div class="cert-item">
+                        <h3>🚑 First Aid Training</h3>
+                        <p>Emergency Response<br>No. 22001285 - 2019</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="organization" class="section">
+                <h2>// ORGANIZATION</h2>
+                <div class="card">
+                    <div class="card-title">Vice Chairperson - OSIM</div>
+                    <div class="card-subtitle">2025 - Present</div>
+                    <div class="card-content">Leading and managing organizational activities</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Member - Capital Market Studies</div>
+                    <div class="card-subtitle">2024 - Present</div>
+                    <div class="card-content">Studying investment and financial markets</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Chair - PMI Volunteer Corps</div>
+                    <div class="card-subtitle">Satya Terra Bhinneka University | 2018 - 2019</div>
+                    <div class="card-content">Leading volunteer activities and humanitarian programs</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 ILHAM NICOLA - ALL RIGHTS RESERVED</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Add parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
